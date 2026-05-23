@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGO BATMAN: Legacy of the Dark Knight | Official Site</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- HIGH-DESIGN SPEC SYSTEM --- */
+        :root {
+            --dark-pure: #040608;
+            --dark-elevated: #0a0f14;
+            --batman-gold: #FFD700;
+            --batman-gold-glow: rgba(255, 215, 0, 0.25);
+            --text-primary: #F5F7FA;
+            --text-muted: #8A99AD;
+            --border-color: rgba(255, 215, 0, 0.15);
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-accent: 'Cinzel', serif;
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- RESET & LAYOUT --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-pure);
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            overflow-x: hidden;
+            letter-spacing: -0.01em;
+        }
+
+        /* --- GLASSMORPHIC NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 6%;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            background: linear-gradient(to bottom, rgba(4, 6, 8, 0.8), rgba(4, 6, 8, 0));
+            backdrop-filter: blur(12px);
+        }
+
+        .brand-logo {
+            font-family: var(--font-accent);
+            font-size: 1.25rem;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .brand-logo span {
+            color: var(--batman-gold);
+            text-shadow: 0 0 10px var(--batman-gold-glow);
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--batman-gold);
+            transition: var(--transition-smooth);
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO SPLIT SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            position: relative;
+            background: radial-gradient(circle at 10% 20%, rgba(10, 15, 20, 0.6) 0%, rgba(4, 6, 8, 1) 90%);
+        }
+
+        .hero-left {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 6% 0 8%;
+            z-index: 5;
+        }
+
+        .hero-right {
+            width: 50%;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1920') center/cover no-repeat;
+            mask-image: linear-gradient(to left, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+        }
+
+        .hero-right::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--dark-pure) 5%, transparent 40%);
+        }
+
+        /* --- TYPOGRAPHY ENGINE --- */
+        .pill-tag {
+            align-self: flex-start;
+            border: 1px solid var(--border-color);
+            padding: 6px 16px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--batman-gold);
+            background: rgba(255, 215, 0, 0.02);
+            margin-bottom: 24px;
+            border-radius: 2px;
+        }
+
+        .title-container h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 0.95;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .title-sub {
+            font-family: var(--font-accent);
+            display: block;
+            font-size: 2rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 540px;
+        }
+
+        /* --- HIGH DESIGN INTERACTION BUTTONS --- */
+        .action-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            text-align: center;
+            background-color: var(--batman-gold);
+            color: var(--dark-pure);
+            padding: 18px 40px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .btn-gold:hover {
+            background-color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            text-align: center;
+            background-color: transparent;
+            color: var(--text-primary);
+            padding: 18px 40px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.03);
+            transform: translateY(-2px);
+        }
+
+        /* --- GRID GALLERY SECTION --- */
+        .showcase {
+            padding: 140px 8%;
+            background-color: var(--dark-pure);
+        }
+
+        .showcase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 30px;
+        }
+
+        .showcase-header h2 {
+            font-family: var(--font-accent);
+            font-size: 2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        .grid-item {
+            background-color: var(--dark-elevated);
+            border: 1px solid rgba(255,255,255,0.02);
+            padding: 40px;
+            position: relative;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--batman-gold), transparent);
+            transform: scaleX(0);
+            transition: var(--transition-smooth);
+        }
+
+        .grid-item:hover {
+            border-color: var(--border-color);
+            transform: translateY(-5px);
+            background: linear-gradient(145deg, var(--dark-elevated) 0%, #0e141b 100%);
+        }
+
+        .grid-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .col-4 { grid-column: span 4; }
+        .col-8 { grid-column: span 8; }
+
+        .grid-number {
+            font-size: 0.8rem;
+            color: var(--batman-gold);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .grid-item h3 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .grid-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* --- RESPONSIVE PLATFORM --- */
+        @media (max-width: 1200px) {
+            .title-container h1 { font-size: 3.5rem; }
+            .col-4, .col-8 { grid-column: span 6; }
+        }
+
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; }
+            .hero-left { width: 100%; padding: 140px 6% 60px 6%; }
+            .hero-right { width: 100%; min-height: 40vh; mask-image: none; -webkit-mask-image: none;}
+            .col-4, .col-8 { grid-column: span 12; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Premium Blurred Header -->
+    <header>
+        <div class="brand-logo">Lego <span>Batman</span></div>
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#features">Features</a>
+        </nav>
+        <!-- Top Nav Pre-Order Link -->
+        <a href="https://saveapp.store/sl/kgkl5" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 10px 24px; font-size: 0.75rem;">Pre-Order</a>
+    </header>
+
+    <!-- Master Hero Frame -->
+    <section class="hero" id="overview">
+        <div class="hero-left">
+            <div class="pill-tag">Next-Gen Brick Engine</div>
+            <div class="title-container">
+                <h1>Lego Batman <span class="title-sub">Legacy of the Dark Knight</span></h1>
+            </div>
+            <p class="hero-desc">
+                An architectural masterpiece of chaos. Smash, reconstruct, and avenge your way through a gritty noir Gotham City beautifully built out of millions of digital layers. The ultimate legacy awaits your construction.
+            </p>
+            <div class="action-container">
+                <!-- Action Links Integrated Here -->
+                <a href="https://saveapp.store/sl/kgkl5" target="_blank" rel="noopener noreferrer" class="btn-gold">Reserve Edition</a>
+                <a href="https://youtu.be/DfJaUpW_P00?si=XW09AIGpu99-out0" target="_blank" rel="noopener noreferrer" class="btn-outline">Watch Trailer</a>
+            </div>
+        </div>
+        <div class="hero-right"></div>
+    </section>
+
+    <!-- High-Design Asymmetrical Grid -->
+    <section class="showcase" id="features">
+        <div class="showcase-header">
+            <div>
+                <p style="color: var(--batman-gold); font-size: 0.8rem; font-weight:700; text-transform:uppercase; letter-spacing: 3px; margin-bottom: 10px;">The Blueprints</p>
+                <h2>Engine Specifications</h2>
+            </div>
+        </div>
+
+        <div class="showcase-grid">
+            <div class="grid-item col-8">
+                <span class="grid-number">// 01</span>
+                <h3>Real-Time Ray Traced Plastics</h3>
+                <p>Every brick reflects light with absolute anatomical accuracy. Experience real-time global illumination bouncing off shiny black capes, matte utility belts, and wet neon concrete structures across Arkham Asylum.</p>
+            </div>
+            <div class="grid-item col-4">
+                <span class="grid-number">// 02</span>
+                <h3>Modular Batsuits</h3>
+                <p>Hot-swap physical armor components on the fly to bypass security fields, withstand heat signatures, or engage deep flight mechanics over Gotham harbor.</p>
+            </div>
+            <div class="grid-item col-4">
+                <span class="grid-number">// 03</span>
+                <h3>Asymmetric Rogue AI</h3>
+                <p>Enemies coordinate blocks to construct defensive cover, call reinforcements, and systematically counter your stealth attack vectors.</p>
+            </div>
+            <div class="grid-item col-8">
+                <span class="grid-number">// 04</span>
+                <h3>Infinite Open Gotham Architecture</h3>
+                <p>Fly from Wayne Tower down into the Batcave flawlessly without loading delays. A massive, persistent structural playground detailed right down to individual brick studs.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
